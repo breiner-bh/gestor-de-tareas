@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel 13.x - TaskFlow: Presentación del Proyecto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div>
+      <strong>Laravel 13.x</strong>
+      <span>Proyecto: TaskFlow - Gestor de Tareas y Proyectos</span>
+    </div>
+    <div class="deck-actions">
+      <button id="overviewBtn" type="button" title="Vista general">Vista</button>
+      <button id="prevBtn" type="button" title="Anterior">Anterior</button>
+      <button id="nextBtn" type="button" title="Siguiente">Siguiente</button>
+    </div>
+  </header>
+
+  <main id="deck" class="deck" aria-live="polite">
+    <!-- Portada -->
+    <section class="slide title-slide">
+      <div class="accent-line"></div>
+      <h1>Proyecto: TaskFlow</h1>
+      <p class="lead">Gestor de Tareas y Proyectos personales con Laravel 13.x</p>
+      <div class="title-grid">
+        <div>
+          <span class="metric">Backend</span>
+          <small>Laravel 13.x</small>
+        </div>
+        <div>
+          <span class="metric">Auth</span>
+          <small>Laravel Breeze</small>
+        </div>
+        <div>
+          <span class="metric">Database</span>
+          <small>MySQL</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Objetivo General -->
+    <section class="slide">
+      <p class="eyebrow">Visión General</p>
+      <h2>Objetivo General</h2>
+      <div class="two-col">
+        <div>
+          <p>Los aprendices desarrollarán una aplicación web para gestionar tareas personales, donde cada tarea pertenece a un <strong>Proyecto</strong> (similar a como un contacto pertenece a un usuario).</p>
+          <p>Se introduce el concepto de <strong>Estados</strong> para la gestión del flujo de trabajo:</p>
+          <ul>
+            <li>Pendiente</li>
+            <li>En Proceso</li>
+            <li>Completada</li>
+          </ul>
+        </div>
+        <div class="model-card">
+          <h3>Stack Tecnológico</h3>
+          <ul>
+            <li><strong>Backend:</strong> Laravel 13.x</li>
+            <li><strong>Autenticación:</strong> Laravel Breeze (Starter Kit)</li>
+            <li><strong>Base de Datos:</strong> MySQL</li>
+            <li><strong>Frontend:</strong> Blade + Tailwind CSS + Vite</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modelo de Datos -->
+    <section class="slide">
+      <p class="eyebrow">Diseño de Base de Datos</p>
+      <h2>Modelo de Datos (Reto de Diseño)</h2>
+      <div class="two-col">
+        <div>
+          <p>Trabajaremos con tres entidades principales y sus relaciones:</p>
+          <ol>
+            <li><strong>User:</strong> (Ya provisto por Breeze).</li>
+            <li><strong>Project:</strong> <code>title</code>, <code>description</code>, <code>user_id</code>.</li>
+            <li><strong>Task:</strong> <code>title</code>, <code>description</code>, <code>status</code> (enum), <code>due_date</code>, <code>project_id</code>.</li>
+          </ol>
+          <div class="warning" style="margin-top: 1rem;">
+            <strong>Relación:</strong> User &rarr; hasMany &rarr; Project &rarr; hasMany &rarr; Task.
+          </div>
+        </div>
+        <div class="model-card">
+          <div class="schema">
+            <div class="table-box">
+              <div class="table-head">projects</div>
+              <div>PK id</div>
+              <div>title</div>
+              <div>FK user_id</div>
+            </div>
+            <div class="relation">1 : N</div>
+            <div class="table-box">
+              <div class="table-head">tasks</div>
+              <div>PK id</div>
+              <div>title</div>
+              <div>status</div>
+              <div>FK project_id</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fase 1 -->
+    <section class="slide">
+      <p class="eyebrow">Fases del Proyecto</p>
+      <h2>Fase 1: Cimiento y Autenticación</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li>Instalar Laravel 13 y Breeze.</li>
+            <li>Configurar el <code>.env</code> para conectar con MySQL.</li>
+          </ul>
+        </div>
+        <div class="warning">
+          <strong>Reto:</strong> Personalizar la vista de Dashboard para mostrar un resumen de tareas pendientes.
+        </div>
+      </div>
+    </section>
+
+    <!-- Fase 2 -->
+    <section class="slide">
+      <p class="eyebrow">Fases del Proyecto</p>
+      <h2>Fase 2: Estructura (Migraciones y Modelos)</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li>Crear migraciones para <code>projects</code> y <code>tasks</code>.</li>
+            <li>Definir relaciones en los modelos Eloquent (<code>belongsTo</code>, <code>hasMany</code>).</li>
+          </ul>
+        </div>
+        <div class="warning">
+          <strong>Reto:</strong> Implementar un "Soft Delete" en los proyectos para que no se borren permanentemente.
+        </div>
+      </div>
+    </section>
+
+    <!-- Fase 3 -->
+    <section class="slide">
+      <p class="eyebrow">Fases del Proyecto</p>
+      <h2>Fase 3: El Corazón (CRUD y Lógica)</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li>Crear <code>ProjectController</code> y <code>TaskController</code>.</li>
+            <li>Implementar vistas Blade para listar proyectos y agregar tareas dentro de ellos.</li>
+          </ul>
+        </div>
+        <div class="warning">
+          <strong>Reto:</strong> Usar componentes Blade para las tarjetas de las tareas para reutilizar código.
+        </div>
+      </div>
+    </section>
+
+    <!-- Fase 4 -->
+    <section class="slide">
+      <p class="eyebrow">Fases del Proyecto</p>
+      <h2>Fase 4: Datos y Calidad</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li>Crear <code>TaskFactory</code> y <code>ProjectSeeder</code> para poblar la base de datos con 50 tareas aleatorias.</li>
+          </ul>
+          <p class="note">Nota: Las pruebas automatizadas (TDD) se abordarán en una sesión posterior dedicada.</p>
+        </div>
+        <div class="model-card" style="border-color: var(--green);">
+          <h3>Meta de la Fase</h3>
+          <p>Tener un entorno de desarrollo con datos realistas para probar la interfaz y la lógica de negocio sin crear registros manualmente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="slide title-slide">
+      <div class="accent-line"></div>
+      <p class="eyebrow">Finalización</p>
+      <h2>¡A programar!</h2>
+      <p class="lead">Sigue las fases en orden y no olvides completar los retos de cada una.</p>
+      <ul class="checklist">
+        <li>Dominio de relaciones anidadas.</li>
+        <li>Implementación de CRUDs complejos.</li>
+        <li>Personalización de autenticación.</li>
+        <li>Uso de datos de prueba profesionales.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="deck-footer">
+    <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    <span id="slideCounter">1 / 1</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
